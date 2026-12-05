@@ -1,0 +1,10 @@
+name: openmc-env
+channels:
+  - conda-forge
+dependencies:
+  - openmc
+  - numpy
+  - matplotlib
+  - pandas
+  - jupyter
+prefix: /home/ayan/miniforge3/envs/openmc-env
