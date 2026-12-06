@@ -33,3 +33,18 @@ Zero `BPE -> Lead` runs appeared on the Pareto frontier. Zero `Lead -> BPE -> Le
 Run 26 tested `Lead -> BPE -> Lead` at 60.0 cm shield thickness, 70% Lead volume fraction, and 4,934 kg/m² areal mass. Run 26 produced a total dose rate of 32,975.1 µSv/hr. Run 26 produced a relative error of 1.43%. Run 26 produced a gamma share of 0.1%. At 60.0 cm shield thickness and 70% Lead volume fraction, Run 26 reduced the gamma share from 7.62% to 0.1%. At 60.0 cm shield thickness and 70% Lead volume fraction, Run 26 increased the total dose rate from 15,378.9 µSv/hr to 32,975.1 µSv/hr.
 
 ![Experiment 02 Pareto Frontier](figures/exp02_pareto_frontier.png)
+
+## Experiment 03 (2026-12-05)
+Code and raw CSV data for Experiment 03 reside on branch `experiment-3`. Experiment 03 tested two 100.0 cm shield configurations with a 7,184.0 kg/m² areal mass. Each production run simulated 50,000 particles per batch across 10 batches for 500,000 neutron histories. Each MAGIC weight window generation run used 20,000 particles per batch across 10 batches on a 20-bin 1D mesh. The MAGIC weight window generator used four neutron energy groups (`[0, 1 eV, 10 keV, 1 MeV, 20 MeV]`) and three photon energy groups (`[0, 0.5 MeV, 2 MeV, 20 MeV]`).
+
+| Run | Shield Configuration | Method | Neutron Dose Rate [µSv/hr] | Gamma Dose Rate [µSv/hr] | Total Dose Rate [µSv/hr] | Relative Error [%] | Runtime [s] | WW Gen Time [s] | FOM | Gamma Share [%] |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | Lead 60 -> BPE 40 | Analog MC | 285.26 | 152.77 | 438.02 | 6.97 | 8.51 | 0.00 | 24.21 | 34.88 |
+| 2 | Lead 60 -> BPE 40 | Multi-Group MAGIC WW | 313.69 | 155.01 | 468.70 | 2.80 | 41.79 | 18.73 | 30.58 | 33.07 |
+| 3 | Lead 55 -> BPE 40 -> Lead 5 | Multi-Group MAGIC WW | 439.21 | 2.38 | 441.59 | 4.44 | 68.28 | 34.39 | 7.43 | 0.54 |
+
+An initial 1-group MAGIC test (`0.0–20.0 MeV`) increased runtime from 7.97 s to 25.46 s while reducing relative error from 6.97% to 6.94% (0.32x FOM ratio). Switching to Multi-Group MAGIC in Run 2 increased production runtime from 8.51 s to 41.79 s due to particle splitting and reduced relative error from 6.97% to 2.80%. Run 2 produced a 1.26x production Figure of Merit speedup and a 0.87x end-to-end Figure of Merit ratio relative to Run 1.
+
+Run 3 tested `Lead 55 -> BPE 40 -> Lead 5` using Multi-Group MAGIC WW. Run 3 reduced the gamma dose rate from 155.01 µSv/hr to 2.38 µSv/hr and reduced the gamma share from 33.07% to 0.54% relative to Run 2. Run 3 increased the neutron dose rate from 313.69 µSv/hr to 439.21 µSv/hr and produced a total dose rate of 441.59 ± 19.61 µSv/hr relative to 468.70 ± 13.11 µSv/hr in Run 2.
+
+![Experiment 03 Deep Penetration Benchmark](figures/exp03_ww_benchmark.png)
