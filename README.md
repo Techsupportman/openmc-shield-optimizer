@@ -48,3 +48,23 @@ An initial 1-group MAGIC test (`0.0–20.0 MeV`) increased runtime from 7.97 s t
 Run 3 tested `Lead 55 -> BPE 40 -> Lead 5` using Multi-Group MAGIC WW. Run 3 reduced the gamma dose rate from 155.01 µSv/hr to 2.38 µSv/hr and reduced the gamma share from 33.07% to 0.54% relative to Run 2. Run 3 increased the neutron dose rate from 313.69 µSv/hr to 439.21 µSv/hr and produced a total dose rate of 441.59 ± 19.61 µSv/hr relative to 468.70 ± 13.11 µSv/hr in Run 2.
 
 ![Experiment 03 Deep Penetration Benchmark](figures/exp03_ww_benchmark.png)
+
+## Experiment 04 (2026-12-05)
+Code and raw CSV data for Experiment 04 reside on branch `experiment-4`. Experiment 04 executed 13 runs with 30,000 particles per batch across 10 batches. Each run in Experiment 04 simulated 300,000 neutron histories. Experiment 04 tested a 60.0 cm shield thickness across four shield configurations: `Pure BPE`, `Lead -> BPE`, `SS316L -> BPE`, and `Tungsten -> BPE`. Experiment 04 tested metal volume fractions of 0%, 15%, 30%, 50%, and 70%. The cost model applied reference unit prices of $6.00/kg for BPE, $2.50/kg for Lead, $4.50/kg for SS316L, and $55.00/kg for Tungsten.
+
+| Run | Shield Configuration | Metal Volume Fraction [%] | Areal Mass [kg/m²] | Material Cost [USD/m²] | Total Dose Rate [µSv/hr] | Relative Error [%] | Gamma Share [%] | Pareto Frontier |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | Pure BPE | 0 | 570.0 | 3,420.0 | 43,972.3 | 1.51 | 4.31 | Mass & Cost |
+| 2 | Lead -> BPE | 15 | 1,505.1 | 5,458.5 | 35,003.0 | 1.78 | 4.01 | Cost Only |
+| 6 | SS316L -> BPE | 15 | 1,204.5 | 6,147.0 | 26,377.8 | 1.90 | 7.33 | Mass & Cost |
+| 7 | SS316L -> BPE | 30 | 1,839.0 | 8,874.0 | 14,837.1 | 3.13 | 7.85 | Mass & Cost |
+| 8 | SS316L -> BPE | 50 | 2,685.0 | 12,510.0 | 6,442.5 | 3.22 | 11.67 | Mass & Cost |
+| 9 | SS316L -> BPE | 70 | 3,531.0 | 16,146.0 | 3,317.9 | 6.57 | 20.41 | Mass & Cost |
+| 12 | Tungsten -> BPE | 50 | 6,075.0 | 320,160.0 | 2,282.6 | 6.19 | 13.99 | Mass & Cost |
+| 13 | Tungsten -> BPE | 70 | 8,277.0 | 446,856.0 | 596.5 | 13.11 | 23.49 | Mass & Cost |
+
+Seven runs formed the areal mass Pareto frontier: Run 1, Run 6, Run 7, Run 8, Run 9, Run 12, and Run 13. Zero `Lead -> BPE` runs appeared on the areal mass Pareto frontier. Eight runs formed the material cost Pareto frontier, adding Run 2 (`Lead -> BPE` at 15% metal volume fraction).
+
+Run 9 (`SS316L -> BPE`, 70% metal) produced a total dose rate of 3,317.9 µSv/hr at 3,531.0 kg/m² and $16,146.0/m². Run 13 (`Tungsten -> BPE`, 70% metal) produced a total dose rate of 596.5 µSv/hr at 8,277.0 kg/m² and $446,856.0/m². Run 13 reduced the total dose rate by a factor of 5.6 relative to Run 9. Run 13 increased the material cost by a factor of 27.7 relative to Run 9. Run 13 produced a relative error of 13.11% in analog Monte Carlo mode.
+
+![Experiment 04 Material Trade-Off](figures/exp04_material_tradeoff.png)
