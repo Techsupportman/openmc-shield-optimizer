@@ -477,9 +477,28 @@ def plot_results(
     plt.close(fig)
 
 
+def summarize_behind_metal_bands(df_spec: pd.DataFrame) -> None:
+    """Print behind-front-30cm flux shares (<0.443, 0.443-2.579, >10 MeV) and mean energy."""
+    sub = df_spec[df_spec["location"] == "behind_front_30cm"]
+    print("\n=== Behind-Metal Neutron Flux Bands (x = 30 cm) ===")
+    for shield, grp in sub.groupby("shield", sort=False):
+        phi = grp["flux_n_cm2_s"].to_numpy()
+        e_mid = grp["e_mid_mev"].to_numpy()
+        tot = float(phi.sum())
+        lt_0443 = 100.0 * float(phi[e_mid < 0.443].sum()) / tot
+        band_0443_2579 = 100.0 * float(phi[(e_mid >= 0.443) & (e_mid <= 2.579)].sum()) / tot
+        gt_10 = 100.0 * float(phi[e_mid >= 10.0].sum()) / tot
+        mean_e = float(np.sum(phi * e_mid) / tot)
+        print(
+            f"[Band] {shield:21s} | <0.443MeV={lt_0443:5.2f}% | 0.443-2.579MeV={band_0443_2579:5.2f}% "
+            f"| >10MeV={gt_10:5.2f}% | <E>={mean_e:.3f} MeV"
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description="Experiment 05 Verification and Neutron Spectra")
     parser.add_argument("--smoke", action="store_true", help="Fast smoke test (1,000 x 2 batches)")
+    parser.add_argument("--skip-part-b", action="store_true", help="Skip Part B runs and reuse data/exp05_spectra.csv")
     args = parser.parse_args()
 
     out_data = Path("runs/smoke_out") if args.smoke else Path("data")
@@ -513,16 +532,16 @@ def main():
                 f"| Ana={row['analytical_trans']:.4f} | Diff={row['rel_diff_pct']:+.2f}%"
             )
 
-    # --- Part A.2: 1/sqrt(N) Convergence ---
+    # --- Part A.2: 1/sqrt(N) Convergence (100 batches for 99 DOF) ---
     conv_runs = (
         [(250, 2), (500, 2), (1_000, 2)]
         if args.smoke
-        else [(500, 20), (5_000, 20), (50_000, 20)]
+        else [(100, 100), (300, 100), (1_000, 100), (3_000, 100), (10_000, 100)]
     )
     conv_rows = []
     for p_cnt, b_cnt in conv_runs:
         n_tot = p_cnt * b_cnt
-        rname = f"exp05_{'smoke_' if args.smoke else ''}a2_N{n_tot}"
+        rname = f"exp05_{'smoke_' if args.smoke else ''}a2_N{n_tot}_b{b_cnt}"
         row = run_convergence_case(p_cnt, b_cnt, rname)
         assert np.isfinite(row["total_uSv_hr"]) and row["total_uSv_hr"] > 0.0
         conv_rows.append(row)
@@ -545,35 +564,40 @@ def main():
     df_ver.to_csv(ver_csv, index=False)
 
     # --- Part B: 60-Bin Neutron Energy Spectra ---
-    energy_edges = np.geomspace(1.0e-2, 15.0e6, 61)
-    sp_p, sp_b = (1_000, 2) if args.smoke else (50_000, 10)
-    spec_configs = [
-        ("Pure BPE", "bpe", "bpe"),
-        ("Lead 30 -> BPE 30", "lead", "lead"),
-        ("SS316L 30 -> BPE 30", "ss316l", "ss316l"),
-        ("Tungsten 30 -> BPE 30", "tungsten", "tungsten"),
-    ]
-    spec_rows = []
-    for label, front_key, tag in spec_configs:
-        rname = f"exp05_{'smoke_' if args.smoke else ''}b_{tag}"
-        rows = run_spectrum_case(label, front_key, energy_edges, sp_p, sp_b, rname)
-        spec_rows.extend(rows)
-        sub_df = pd.DataFrame(rows)
-        for loc in ["behind_front_30cm", "rear_detector_60cm"]:
-            loc_df = sub_df[sub_df["location"] == loc]
-            tot_flux = float(loc_df["flux_n_cm2_s"].sum())
-            band_flux = float(
-                loc_df[(loc_df["e_mid_mev"] >= 0.5) & (loc_df["e_mid_mev"] <= 3.0)][
-                    "flux_n_cm2_s"
-                ].sum()
-            )
-            assert tot_flux > 0.0, f"Zero flux for {label} at {loc}"
-            frac = 100.0 * band_flux / tot_flux
-            print(f"[B ] {label:21s} | {loc:18s} | Total={tot_flux:.3e} | 0.5-3MeV={frac:5.1f}%")
-
-    df_spec = pd.DataFrame(spec_rows)
     spec_csv = out_data / "exp05_spectra.csv"
-    df_spec.to_csv(spec_csv, index=False)
+    if args.skip_part_b:
+        df_spec = pd.read_csv(spec_csv)
+    else:
+        energy_edges = np.geomspace(1.0e-2, 15.0e6, 61)
+        sp_p, sp_b = (1_000, 2) if args.smoke else (50_000, 10)
+        spec_configs = [
+            ("Pure BPE", "bpe", "bpe"),
+            ("Lead 30 -> BPE 30", "lead", "lead"),
+            ("SS316L 30 -> BPE 30", "ss316l", "ss316l"),
+            ("Tungsten 30 -> BPE 30", "tungsten", "tungsten"),
+        ]
+        spec_rows = []
+        for label, front_key, tag in spec_configs:
+            rname = f"exp05_{'smoke_' if args.smoke else ''}b_{tag}"
+            rows = run_spectrum_case(label, front_key, energy_edges, sp_p, sp_b, rname)
+            spec_rows.extend(rows)
+            sub_df = pd.DataFrame(rows)
+            for loc in ["behind_front_30cm", "rear_detector_60cm"]:
+                loc_df = sub_df[sub_df["location"] == loc]
+                tot_flux = float(loc_df["flux_n_cm2_s"].sum())
+                band_flux = float(
+                    loc_df[(loc_df["e_mid_mev"] >= 0.5) & (loc_df["e_mid_mev"] <= 3.0)][
+                        "flux_n_cm2_s"
+                    ].sum()
+                )
+                assert tot_flux > 0.0, f"Zero flux for {label} at {loc}"
+                frac = 100.0 * band_flux / tot_flux
+                print(f"[B ] {label:21s} | {loc:18s} | Total={tot_flux:.3e} | 0.5-3MeV={frac:5.1f}%")
+
+        df_spec = pd.DataFrame(spec_rows)
+        df_spec.to_csv(spec_csv, index=False)
+
+    summarize_behind_metal_bands(df_spec)
 
     fig_path = out_fig / "exp05_verification_and_spectra.png"
     plot_results(df_ver, df_spec, fig_path, slope=slope, intercept=intercept)
