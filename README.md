@@ -87,38 +87,49 @@ Part A.1 tested slab thicknesses of 10.0 cm, 20.0 cm, and 30.0 cm. Each run in P
 For Pure Fe, the fitted removal cross section of 0.1355 cm⁻¹ is 1.08% lower than the analytical removal cross section of 0.1370 cm⁻¹. For Pure Pb, the fitted removal cross section of 0.1001 cm⁻¹ is 0.48% higher than the analytical removal cross section of 0.0996 cm⁻¹. In Pure Fe, the OpenMC fast-neutron transmission exceeded the analytical transmission by 5.43% to 8.39%. In Pure Pb, the relative difference ranged from −1.12% to +5.39%.
 
 ### Part A.2: Relative Error Convergence
-Part A.2 used the Experiment 01 Run 2 shield configuration (`Lead 10 -> BPE 30`, 40.0 cm shield thickness). Each run in Part A.2 used 20 batches with 500, 5,000, or 50,000 particles per batch.
+Part A.2 used the Experiment 01 Run 2 shield configuration (`Lead 10 -> BPE 30`, 40.0 cm shield thickness). Each run in Part A.2 used 100 batches with 100, 300, 1,000, 3,000, or 10,000 particles per batch.
 
-| Neutron Histories | Total Dose Rate [µSv/hr] | Relative Error [%] |
-| :---: | :---: | :---: |
-| 10,000 | 164,828.73 ± 6,437.43 | 3.91 |
-| 100,000 | 157,095.61 ± 1,989.53 | 1.27 |
-| 1,000,000 | 159,513.07 ± 1,074.71 | 0.67 |
+| Neutron Histories | Particles per Batch | Total Dose Rate [µSv/hr] | Relative Error [%] |
+| :---: | :---: | :---: | :---: |
+| 10,000 | 100 | 164,828.73 ± 7,144.05 | 4.33 |
+| 30,000 | 300 | 156,287.19 ± 3,806.59 | 2.44 |
+| 100,000 | 1,000 | 157,095.61 ± 2,088.18 | 1.33 |
+| 300,000 | 3,000 | 158,883.89 ± 1,560.97 | 0.98 |
+| 1,000,000 | 10,000 | 159,513.07 ± 911.72 | 0.57 |
 
-A log-log fit of relative error against neutron histories gave a slope of −0.382. The theoretical slope for $1/\sqrt{N}$ convergence is −0.500. From 10,000 to 100,000 neutron histories, the relative error decreased by a factor of 3.08. From 100,000 to 1,000,000 neutron histories, the relative error decreased by a factor of 1.88. The theoretical factor for each tenfold increase in neutron histories is 3.16.
+A log-log fit of relative error against neutron histories gave an empirical slope of −0.431. The theoretical slope for $1/\sqrt{N}$ convergence is −0.500. From 10,000 to 1,000,000 neutron histories, the relative error decreased from 4.33% to 0.57%. This decrease is a factor of 7.58. The theoretical factor for a 100-fold increase in neutron histories is 10.0.
 
-The 1,000,000-history run reproduced the Experiment 01 Run 2 total dose rate of 159,513.07 ± 1,074.71 µSv/hr. The 10,000-history total dose rate differs from the 1,000,000-history total dose rate by 0.81 standard deviations. The 100,000-history total dose rate differs from the 1,000,000-history total dose rate by 1.07 standard deviations.
+The 1,000,000-history run produced the Experiment 01 Run 2 mean total dose rate of 159,513.07 µSv/hr. The 100-batch standard deviation of 911.72 µSv/hr is lower than the 20-batch standard deviation of 1,074.71 µSv/hr in Experiment 01. The four lower-history total dose rates differ from the 1,000,000-history total dose rate by 0.35 to 1.06 standard deviations.
 
 ### Part B: Neutron Energy Spectra
 Part B tested four shield configurations with a 60.0 cm shield thickness: `Pure BPE`, `Lead 30 -> BPE 30`, `SS316L 30 -> BPE 30`, and `Tungsten 30 -> BPE 30`. Each run in Part B simulated 50,000 particles per batch across 10 batches for 500,000 neutron histories. An `openmc.EnergyFilter` divided the range from 0.01 eV to 15.0 MeV into 60 logarithmic bins. A probe cell tallied neutron flux behind the 30.0 cm front layer (x = 30 cm). The Air detector cell tallied neutron flux behind the shield (x = 60 cm).
 
-The 0.5–3.0 MeV band share is the fraction of total neutron flux in the five bins with midpoint energies from 0.5 MeV to 3.0 MeV. These five bins have edges from 0.443 MeV to 2.579 MeV. The top-bin share is the fraction of total neutron flux in the 10.55–15.0 MeV bin.
+Each band share is the fraction of total neutron flux in bins grouped by geometric midpoint energy. The `<0.443 MeV` band contains bins 0–49 (0.01 eV to 0.443 MeV). The `0.443–2.579 MeV` band contains bins 50–54. The `2.579–10.55 MeV` band contains bins 55–58. The `>10 MeV` band contains bin 59 (10.55–15.0 MeV). The mean energy `<E>` is the flux-weighted average of the bin midpoint energies.
 
-| Shield Configuration | Location | Total Neutron Flux [n/(cm²·s)] | 0.5–3.0 MeV Band Share [%] | Top-Bin Share (10.55–15.0 MeV) [%] |
-| :--- | :---: | :---: | :---: | :---: |
-| Pure BPE | x = 30 cm | 420,230.5 | 15.17 | 28.30 |
-| Lead 30 -> BPE 30 | x = 30 cm | 2,373,639.7 | 35.79 | 2.60 |
-| SS316L 30 -> BPE 30 | x = 30 cm | 1,038,744.2 | 17.38 | 1.82 |
-| Tungsten 30 -> BPE 30 | x = 30 cm | 444,266.2 | 8.19 | 1.48 |
-| Pure BPE | x = 60 cm | 29,713.0 | 14.68 | 32.54 |
-| Lead 30 -> BPE 30 | x = 60 cm | 12,630.0 | 13.81 | 36.86 |
-| SS316L 30 -> BPE 30 | x = 60 cm | 3,724.8 | 12.19 | 37.61 |
-| Tungsten 30 -> BPE 30 | x = 60 cm | 1,328.2 | 14.22 | 36.38 |
+Behind-metal neutron flux (x = 30 cm):
 
-At x = 30 cm, the Lead front layer increased the 0.5–3.0 MeV band share from 15.17% (Pure BPE) to 35.79%. At x = 30 cm, the SS316L front layer produced a 0.5–3.0 MeV band share of 17.38%. At x = 30 cm, the Tungsten front layer produced a 0.5–3.0 MeV band share of 8.19%. The Tungsten front layer did not increase the 0.5–3.0 MeV band share relative to Pure BPE.
+| Shield Configuration | Total Neutron Flux [n/(cm²·s)] | <0.443 MeV [%] | 0.443–2.579 MeV [%] | 2.579–10.55 MeV [%] | >10 MeV [%] | Mean Energy `<E>` [MeV] |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Pure BPE | 420,230.5 | 27.54 | 15.17 | 28.99 | 28.30 | 5.589 |
+| Lead 30 -> BPE 30 | 2,373,639.7 | 58.96 | 35.79 | 2.65 | 2.60 | 0.867 |
+| SS316L 30 -> BPE 30 | 1,038,744.2 | 79.63 | 17.38 | 1.16 | 1.82 | 0.506 |
+| Tungsten 30 -> BPE 30 | 444,266.2 | 89.59 | 8.19 | 0.74 | 1.48 | 0.365 |
 
-At x = 30 cm, all three metal front layers decreased the top-bin share from 28.30% (Pure BPE) to a range of 1.48% to 2.60%. At x = 30 cm, the Lead front layer produced a total neutron flux of 2,373,639.7 n/(cm²·s). This value is 2.37 times the source flux of $10^6\ \text{n}/(\text{cm}^2\cdot\text{s})$.
+Air detector neutron flux (x = 60 cm):
 
-At x = 60 cm, the 0.5–3.0 MeV band share ranged from 12.19% to 14.68% for all four shield configurations. At x = 60 cm, the top-bin share ranged from 32.54% to 37.61% for all four shield configurations. At x = 60 cm, `Tungsten 30 -> BPE 30` reduced the total neutron flux by a factor of 22.4 relative to `Pure BPE`. At x = 60 cm, `SS316L 30 -> BPE 30` reduced the total neutron flux by a factor of 8.0 relative to `Pure BPE`. At x = 60 cm, `Lead 30 -> BPE 30` reduced the total neutron flux by a factor of 2.4 relative to `Pure BPE`.
+| Shield Configuration | Total Neutron Flux [n/(cm²·s)] | <0.443 MeV [%] | 0.443–2.579 MeV [%] | 2.579–10.55 MeV [%] | >10 MeV [%] | Mean Energy `<E>` [MeV] |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Pure BPE | 29,713.0 | 12.97 | 14.68 | 39.81 | 32.54 | 6.825 |
+| Lead 30 -> BPE 30 | 12,630.0 | 12.71 | 13.81 | 36.62 | 36.86 | 7.138 |
+| SS316L 30 -> BPE 30 | 3,724.8 | 13.28 | 12.19 | 36.92 | 37.61 | 7.222 |
+| Tungsten 30 -> BPE 30 | 1,328.2 | 12.55 | 14.22 | 36.84 | 36.38 | 7.214 |
+
+At x = 30 cm, the three metal front layers decreased the `>10 MeV` share from 28.30% (Pure BPE) to a range of 1.48% to 2.60%. At x = 30 cm, the three metal front layers decreased the mean energy `<E>` from 5.589 MeV (Pure BPE) to a range of 0.365 MeV to 0.867 MeV.
+
+At x = 30 cm, the Lead front layer increased the `0.443–2.579 MeV` share from 15.17% (Pure BPE) to 35.79%. The SS316L front layer produced a `0.443–2.579 MeV` share of 17.38%. The Tungsten front layer produced a `0.443–2.579 MeV` share of 8.19%.
+
+At x = 30 cm, the `<0.443 MeV` share increased from 27.54% (Pure BPE) to 58.96% (Lead), 79.63% (SS316L), and 89.59% (Tungsten). The mean energy `<E>` decreased from 0.867 MeV (Lead) to 0.506 MeV (SS316L) and 0.365 MeV (Tungsten). At x = 30 cm, the Lead front layer produced a total neutron flux of 2,373,639.7 n/(cm²·s). This value is 2.37 times the source flux of $10^6\ \text{n}/(\text{cm}^2\cdot\text{s})$.
+
+At x = 60 cm, the `<0.443 MeV` share ranged from 12.55% to 13.28% for all four shield configurations. At x = 60 cm, the `0.443–2.579 MeV` share ranged from 12.19% to 14.68%. At x = 60 cm, the `>10 MeV` share ranged from 32.54% to 37.61%. At x = 60 cm, the mean energy `<E>` ranged from 6.825 MeV to 7.222 MeV. At x = 60 cm, `Tungsten 30 -> BPE 30` reduced the total neutron flux by a factor of 22.4 relative to `Pure BPE`. At x = 60 cm, `SS316L 30 -> BPE 30` reduced the total neutron flux by a factor of 8.0 relative to `Pure BPE`. At x = 60 cm, `Lead 30 -> BPE 30` reduced the total neutron flux by a factor of 2.4 relative to `Pure BPE`.
 
 ![Experiment 05 Verification and Neutron Spectra](figures/exp05_verification_and_spectra.png)
