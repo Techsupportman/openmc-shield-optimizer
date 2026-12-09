@@ -133,3 +133,30 @@ At x = 30 cm, the `<0.443 MeV` share increased from 27.54% (Pure BPE) to 58.96% 
 At x = 60 cm, the `<0.443 MeV` share ranged from 12.55% to 13.28% for all four shield configurations. At x = 60 cm, the `0.443–2.579 MeV` share ranged from 12.19% to 14.68%. At x = 60 cm, the `>10 MeV` share ranged from 32.54% to 37.61%. At x = 60 cm, the mean energy `<E>` ranged from 6.825 MeV to 7.222 MeV. At x = 60 cm, `Tungsten 30 -> BPE 30` reduced the total neutron flux by a factor of 22.4 relative to `Pure BPE`. At x = 60 cm, `SS316L 30 -> BPE 30` reduced the total neutron flux by a factor of 8.0 relative to `Pure BPE`. At x = 60 cm, `Lead 30 -> BPE 30` reduced the total neutron flux by a factor of 2.4 relative to `Pure BPE`.
 
 ![Experiment 05 Verification and Neutron Spectra](figures/exp05_verification_and_spectra.png)
+
+## Experiment 06 (2026-12-09)
+Code and raw CSV data for Experiment 06 reside on branch `experiment-6`. Experiment 06 ran `converged_magic_ww.py` in two parts. Part A compared Analog MC with Multi-Group MAGIC WW for a 60.0 cm Tungsten shield configuration. Part B compared a two-layer shield configuration with a three-layer shield configuration at 120.0 cm shield thickness. The Multi-Group MAGIC weight window generator used four neutron energy groups: `[0, 1 eV, 10 keV, 1 MeV, 20 MeV]`. The Multi-Group MAGIC weight window generator used three photon energy groups: `[0, 0.5 MeV, 2 MeV, 20 MeV]`.
+
+### Part A: Tungsten Multi-Group MAGIC Convergence
+Part A tested `Tungsten 42 -> BPE 18` at 60.0 cm shield thickness, 8,277.0 kg/m² areal mass, and $446,856.0/m² material cost. Run 1 used Analog MC with 30,000 particles per batch across 10 batches for 300,000 neutron histories. Run 2 generated Multi-Group MAGIC weight windows on a 20-bin 1D mesh with 20,000 particles per batch across 10 batches (200,000 histories). Run 2 ran production transport with 100,000 particles per batch across 20 batches for 2,000,000 neutron histories.
+
+| Run | Shield Configuration | Method | Neutron Dose Rate [µSv/hr] | Gamma Dose Rate [µSv/hr] | Total Dose Rate [µSv/hr] | Relative Error [%] | Gamma Share [%] | WW Gen Time [s] | Runtime [s] | Production FOM | End-to-End FOM |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | Tungsten 42 -> BPE 18 | Analog MC | 456.41 ± 78.06 | 140.14 ± 4.29 | 596.55 ± 78.18 | 13.11 | 23.49 | 0.00 | 7.43 | 7.83 | 7.83 |
+| 2 | Tungsten 42 -> BPE 18 | Multi-Group MAGIC WW | 474.03 ± 5.18 | 141.96 ± 1.08 | 615.99 ± 5.29 | 0.86 | 23.05 | 13.52 | 111.20 | 122.03 | 108.79 |
+
+Run 2 reduced the relative error from 13.11% to 0.86% relative to Run 1. This reduction equals a factor of 15.3. Run 2 increased the production Figure of Merit from 7.83 to 122.03, a 15.58x speedup over Run 1. Run 2 increased the end-to-end Figure of Merit from 7.83 to 108.79, a 13.89x speedup over Run 1. Run 2 increased total runtime from 7.43 s to 124.73 s. This total runtime includes 13.52 s of weight window generation time. Run 1 and Run 2 total dose rates differ by 19.45 µSv/hr. This difference yields a Z-score of 0.25.
+
+### Part B: 120 cm Deep-Penetration Sandwich Comparison
+Part B tested two 120.0 cm shield configurations using Multi-Group MAGIC WW on a 26-bin 1D mesh. Each run generated weight windows with 25,000 particles per batch across 15 batches for 375,000 neutron histories. Each run simulated production transport with 100,000 particles per batch across 20 batches for 2,000,000 neutron histories. Run 3 tested `SS316L 72 -> BPE 48`. Run 4 tested `SS316L 67 -> BPE 48 -> Lead 5`.
+
+| Run | Shield Configuration | Areal Mass [kg/m²] | Material Cost [USD/m²] | Neutron Dose Rate [µSv/hr] | Gamma Dose Rate [µSv/hr] | Total Dose Rate [µSv/hr] | Relative Error [%] | Gamma Share [%] | WW Gen Time [s] | Runtime [s] |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 3 | SS316L 72 -> BPE 48 | 6,216.0 | 28,656.0 | 1.89 ± 0.09 | 37.19 ± 0.57 | 39.08 ± 0.58 | 1.47 | 95.16 | 48.35 | 227.30 |
+| 4 | SS316L 67 -> BPE 48 -> Lead 5 | 6,383.0 | 28,273.5 | 3.84 ± 0.21 | 2.84 ± 0.12 | 6.68 ± 0.24 | 3.62 | 42.48 | 49.38 | 230.34 |
+
+In Run 3, the gamma dose rate of 37.19 ± 0.57 µSv/hr accounted for 95.16% of the total dose rate. In Run 3, the neutron dose rate equaled 1.89 ± 0.09 µSv/hr. Run 4 replaced 5.0 cm of front SS316L with 5.0 cm of rear Lead. Run 4 reduced the gamma dose rate from 37.19 ± 0.57 µSv/hr to 2.84 ± 0.12 µSv/hr. This change reduced the gamma dose rate by 92.37%. Run 4 reduced the gamma share from 95.16% to 42.48%. Run 4 increased the neutron dose rate from 1.89 ± 0.09 µSv/hr to 3.84 ± 0.21 µSv/hr, a 102.88% increase.
+
+Run 4 reduced the total dose rate from 39.08 ± 0.58 µSv/hr to 6.68 ± 0.24 µSv/hr. This reduction equals 82.91% (a factor of 5.85). The total dose rate difference between Run 3 and Run 4 yields a Z-score of 51.85. Run 4 increased the areal mass by 167.0 kg/m² (+2.69%), from 6,216.0 kg/m² to 6,383.0 kg/m². Run 4 reduced the material cost by $382.5/m² (−1.33%), from $28,656.0/m² to $28,273.5/m².
+
+![Experiment 06 Multi-Group MAGIC Convergence and 120 cm Sandwich Proof](figures/exp06_magic_convergence.png)
