@@ -205,3 +205,47 @@ The `Tungsten -> BPE` shield family reached all three NRC limits within 140.0 cm
 At the 25.0 µSv/hr occupational limit, `SS316L -> BPE -> Lead 5` required 104.15 cm shield thickness, 5,929.0 kg/m² areal mass, and $26,065.7/m² material cost. Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` increased shield thickness by 21.53 cm (+26.06%). Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` reduced areal mass by 47.98% (a factor of 1.92). Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` reduced material cost by 95.76% (a factor of 23.6). At 140.0 cm, Run 12 (`SS316L 86 -> BPE 49 -> Lead 5`) produced a total dose rate of 1.145 ± 0.070 µSv/hr. The `SS316L -> BPE -> Lead 5` shield family did not reach the 0.50 µSv/hr public limit by 140.0 cm.
 
 ![Experiment 07 Hybrid Shield NRC Scaling](figures/exp07_hybrid_nrc_scaling.png)
+
+## Experiment 08 (2026-12-11)
+Code and raw CSV data for Experiment 08 reside on branch `experiment-8`. Experiment 08 ran `hybrid_sensitivity_study.py` across 11 unique runs using Multi-Group MAGIC WW. Every run held shield thickness at 105.0 cm and moderator thickness at 36.75 cm (35%). Run 3 defined the shared baseline shield configuration (`SS316L 63.25 -> 5% BPE 36.75 -> Lead 5`) under a 14.1 MeV D-T Normal source.
+
+Each run generated weight windows with 25,000 particles per batch across 14 batches (350,000 histories). Each production run simulated 50,000 particles per batch across 20 batches for 1,000,000 neutron histories. The Multi-Group MAGIC weight window generator used four neutron energy groups: `[0, 1 eV, 10 keV, 1 MeV, 20 MeV]`. The Multi-Group MAGIC weight window generator used three photon energy groups: `[0, 0.5 MeV, 2 MeV, 20 MeV]`. Every run set `max_history_splits=1000`.
+
+The cost model applied unit prices of $4.50/kg for SS316L, $2.50/kg for Lead, and $250.00/kg for Sintered B4C. For polyethylene moderators, the cost model applied $4.00/kg for 0% BPE, $6.00/kg for 1% BPE, $8.00/kg for 5% BPE, and $16.00/kg for 15% BPE.
+
+| Run | Sweep | Shield Configuration | Source | Areal Mass [kg/m²] | Material Cost [USD/m²] | Neutron Dose Rate [µSv/hr] | Gamma Dose Rate [µSv/hr] | Total Dose Rate [µSv/hr] | Relative Error [%] | Gamma Share [%] | Dose Ratio |
+| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | A | SS316L 68.25 -> 5% BPE 36.75 | 14.1 MeV D-T Normal | 5,827.5 | 27,510.00 | 8.02 ± 0.52 | 66.62 ± 0.99 | 74.64 ± 1.12 | 1.51 | 89.26 | 4.16 |
+| 2 | A | SS316L 65.75 -> 5% BPE 36.75 -> Lead 2.5 | 14.1 MeV D-T Normal | 5,911.0 | 27,318.75 | 11.42 ± 1.04 | 14.19 ± 0.50 | 25.61 ± 1.15 | 4.50 | 55.42 | 1.43 |
+| 3 | A, B, C | SS316L 63.25 -> 5% BPE 36.75 -> Lead 5 | 14.1 MeV D-T Normal | 5,994.5 | 27,127.50 | 13.63 ± 0.54 | 4.30 ± 0.19 | 17.93 ± 0.58 | 3.22 | 23.98 | 1.00 |
+| 4 | A | SS316L 58.25 -> 5% BPE 36.75 -> Lead 10 | 14.1 MeV D-T Normal | 6,161.5 | 26,745.00 | 25.66 ± 1.36 | 0.62 ± 0.10 | 26.28 ± 1.36 | 5.17 | 2.36 | 1.47 |
+| 5 | B | SS316L 63.25 -> 0% BPE 36.75 -> Lead 5 | 14.1 MeV D-T Normal | 5,976.1 | 25,584.00 | 16.76 ± 1.37 | 20.17 ± 0.45 | 36.94 ± 1.44 | 3.91 | 54.61 | 2.06 |
+| 6 | B | SS316L 63.25 -> 1% BPE 36.75 -> Lead 5 | 14.1 MeV D-T Normal | 5,979.8 | 26,304.30 | 15.13 ± 0.63 | 6.38 ± 0.35 | 21.51 ± 0.72 | 3.37 | 29.66 | 1.20 |
+| 7 | B | SS316L 63.25 -> 15% BPE 36.75 -> Lead 5 | 14.1 MeV D-T Normal | 6,023.9 | 30,537.90 | 13.21 ± 0.98 | 3.58 ± 0.15 | 16.80 ± 0.99 | 5.89 | 21.32 | 0.94 |
+| 8 | B | SS316L 63.25 -> Sintered B4C 36.75 -> Lead 5 | 14.1 MeV D-T Normal | 6,553.1 | 255,712.50 | 6.28 ± 0.22 | 1.11 ± 0.08 | 7.39 ± 0.23 | 3.18 | 14.99 | 0.41 |
+| 9 | C | SS316L 63.25 -> 5% BPE 36.75 -> Lead 5 | 14.1 MeV D-T Isotropic 2pi | 5,994.5 | 27,127.50 | 2.38 ± 0.19 | 2.74 ± 0.16 | 5.12 ± 0.24 | 4.78 | 53.54 | 0.29 |
+| 10 | C | SS316L 63.25 -> 5% BPE 36.75 -> Lead 5 | 2.45 MeV D-D Normal | 5,994.5 | 27,127.50 | 0.0006 ± 0.0002 | 2.83 ± 0.20 | 2.83 ± 0.20 | 7.00 | 99.98 | 0.16 |
+| 11 | C | SS316L 63.25 -> 5% BPE 36.75 -> Lead 5 | Watt U-235 Fission Normal | 5,994.5 | 27,127.50 | 0.0183 ± 0.0052 | 3.10 ± 0.15 | 3.12 ± 0.15 | 4.80 | 99.41 | 0.17 |
+
+### Sweep A: Rear Lead Cap Thickness
+Sweep A varied rear Lead thickness from 0.0 cm to 10.0 cm by trading front SS316L thickness at 105.0 cm shield thickness. Without rear Lead, Run 1 produced a total dose rate of 74.64 ± 1.12 µSv/hr and a gamma share of 89.26%. Adding 2.5 cm of rear Lead in Run 2 reduced the total dose rate by 65.69% to 25.61 ± 1.15 µSv/hr. Run 2 reduced the gamma share from 89.26% to 55.42%.
+
+Increasing rear Lead thickness to 5.0 cm in Run 3 produced the lowest Sweep A total dose rate at 17.93 ± 0.58 µSv/hr. Relative to Run 1, Run 3 reduced the total dose rate by 75.97% (a factor of 4.16, Z = 44.87). Run 3 reduced the gamma dose rate by 93.55%, from 66.62 ± 0.99 µSv/hr to 4.30 ± 0.19 µSv/hr. Run 3 reduced the gamma share from 89.26% to 23.98%. Run 3 increased the neutron dose rate by 70.03%, from 8.02 ± 0.52 µSv/hr to 13.63 ± 0.54 µSv/hr. Relative to Run 1, Run 3 increased areal mass by 167.0 kg/m² (+2.87%) and reduced material cost by $382.50/m² (−1.39%).
+
+Increasing rear Lead thickness to 10.0 cm in Run 4 reduced the gamma share to 2.36% (0.62 ± 0.10 µSv/hr). Run 4 removed 5.0 cm of front SS316L relative to Run 3. That removal increased the neutron dose rate by 88.23%, from 13.63 ± 0.54 µSv/hr to 25.66 ± 1.36 µSv/hr. Relative to Run 3, Run 4 increased the total dose rate by 46.56% to 26.28 ± 1.36 µSv/hr (Z = 5.65). Run 4 increased areal mass by 167.0 kg/m² (+2.79%) and reduced material cost by $382.50/m² (−1.41%) relative to Run 3. Run 3 is the only Sweep A shield configuration below the 25.0 µSv/hr U.S. NRC occupational limit.
+
+### Sweep B: Moderator Chemistry and Sintered B4C Benchmark
+Sweep B tested five moderator materials at fixed layer thicknesses (`SS316L 63.25 cm`, moderator 36.75 cm, `Lead 5.0 cm`). Run 5 (0% BPE, pure HDPE) produced a total dose rate of 36.94 ± 1.44 µSv/hr and a gamma share of 54.61%. Adding 1 wt% boron in Run 6 reduced the gamma dose rate by 68.38%, from 20.17 ± 0.45 µSv/hr to 6.38 ± 0.35 µSv/hr. Run 6 reduced the total dose rate by 41.77% to 21.51 ± 0.72 µSv/hr.
+
+Increasing boron loading to 5 wt% in Run 3 reduced the total dose rate by 16.61% relative to Run 6 (Z = 3.86). Relative to Run 5, Run 3 reduced the total dose rate by 51.45% (a factor of 2.06, Z = 12.22). Increasing boron loading to 15 wt% in Run 7 produced a total dose rate of 16.80 ± 0.99 µSv/hr. That 6.34% decrease yielded Z = 0.99 relative to Run 3 and increased material cost by $3,410.40/m² (+12.57%). The boron-loading knee occurs between 1 wt% and 5 wt% BPE.
+
+Replacing 5% BPE with Sintered B4C in Run 8 produced a total dose rate of 7.39 ± 0.23 µSv/hr. Relative to Run 3, Run 8 reduced the total dose rate by 58.78% (a factor of 2.43, Z = 16.90). Run 8 reduced the gamma share from 23.98% to 14.99%. Run 8 increased areal mass by 558.6 kg/m² (+9.32%), from 5,994.5 kg/m² to 6,553.1 kg/m². Run 8 increased material cost by a factor of 9.43 (+$228,585.00/m²), from $27,127.50/m² to $255,712.50/m².
+
+### Sweep C: Source Angular and Spectral Sensitivity
+Sweep C evaluated the Run 3 baseline shield configuration (`SS316L 63.25 -> 5% BPE 36.75 -> Lead 5`) across four neutron sources. Every Sweep C run held areal mass at 5,994.5 kg/m² and material cost at $27,127.50/m². All four sources produced total dose rates below the 25.0 µSv/hr U.S. NRC occupational limit.
+
+Run 3 (14.1 MeV D-T Normal) produced the highest total dose rate at 17.93 ± 0.58 µSv/hr, 28.27% below 25.0 µSv/hr. Run 9 (14.1 MeV D-T Isotropic 2pi) produced a total dose rate of 5.12 ± 0.24 µSv/hr. That value equals a dose ratio of 0.29 (a factor of 3.50 below Run 3). Oblique incident paths in Run 9 increased effective shield thickness and reduced the neutron dose rate to 2.38 ± 0.19 µSv/hr.
+
+Run 10 (2.45 MeV D-D Normal) produced a total dose rate of 2.83 ± 0.20 µSv/hr (dose ratio 0.16, 6.34x below Run 3). Run 11 (Watt U-235 Fission Normal) produced a total dose rate of 3.12 ± 0.15 µSv/hr (dose ratio 0.17, 5.74x below Run 3). In Run 10 and Run 11, the neutron dose rate decreased to 0.0006 ± 0.0002 µSv/hr and 0.0183 ± 0.0052 µSv/hr. Gamma dose rates accounted for 99.98% of total dose rate in Run 10 and 99.41% in Run 11.
+
+![Experiment 08 Hybrid Shield Sensitivity Study](figures/exp08_hybrid_sensitivity.png)
