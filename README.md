@@ -160,3 +160,48 @@ In Run 3, the gamma dose rate of 37.19 ± 0.57 µSv/hr accounted for 95.16% of t
 Run 4 reduced the total dose rate from 39.08 ± 0.58 µSv/hr to 6.68 ± 0.24 µSv/hr. This reduction equals 82.91% (a factor of 5.85). The total dose rate difference between Run 3 and Run 4 yields a Z-score of 51.85. Run 4 increased the areal mass by 167.0 kg/m² (+2.69%), from 6,216.0 kg/m² to 6,383.0 kg/m². Run 4 reduced the material cost by $382.5/m² (−1.33%), from $28,656.0/m² to $28,273.5/m².
 
 ![Experiment 06 Multi-Group MAGIC Convergence and 120 cm Sandwich Proof](figures/exp06_magic_convergence.png)
+
+## Experiment 07 (2026-12-11)
+Code and raw CSV data for Experiment 07 reside on branch `experiment-7`. Experiment 07 ran `hybrid_nrc_scaling.py` across 12 runs using Multi-Group MAGIC WW. Experiment 07 tested three shield families across shield thicknesses of 80.0 cm, 100.0 cm, 120.0 cm, and 140.0 cm. The `Lead -> BPE` shield family placed 70% Lead in front of 30% BPE. The `Tungsten -> BPE` shield family placed 70% Tungsten in front of 30% BPE. The `SS316L -> BPE -> Lead 5` shield family placed 5.0 cm of rear Lead behind 35% BPE and front SS316L.
+
+Each production run simulated 50,000 particles per batch across 20 batches for 1,000,000 neutron histories. The Multi-Group MAGIC weight window generator used four neutron energy groups: `[0, 1 eV, 10 keV, 1 MeV, 20 MeV]`. The Multi-Group MAGIC weight window generator used three photon energy groups: `[0, 0.5 MeV, 2 MeV, 20 MeV]`. Runs at 80.0 cm and 100.0 cm generated weight windows with 25,000 particles per batch across 14 batches (350,000 histories). Runs at 120.0 cm generated weight windows with 30,000 particles per batch across 18 batches (540,000 histories). Run 4 and Run 12 at 140.0 cm generated weight windows with 35,000 particles per batch across 20 batches (700,000 histories).
+
+Run 8 (`Tungsten 98 -> BPE 42`, 140.0 cm) applied bounded particle splitting to prevent weight window splitting blowup. Run 8 used a 10 cm weight window mesh (15 bins across 150 cm). Run 8 ran 12 MAGIC iterations with 20,000 particles per batch for 240,000 histories. Run 8 set `max_split=5` and `max_history_splits=200`.
+
+| Run | Shield Configuration | Shield Thickness [cm] | Areal Mass [kg/m²] | Material Cost [USD/m²] | Neutron Dose Rate [µSv/hr] | Gamma Dose Rate [µSv/hr] | Total Dose Rate [µSv/hr] | Relative Error [%] | Gamma Share [%] | WW Gen Time [s] | Runtime [s] |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | Lead 56 -> BPE 24 | 80.0 | 6,578.4 | 17,244.0 | 1,836.89 ± 31.85 | 528.19 ± 2.14 | 2,365.08 ± 31.92 | 1.35 | 22.33 | 34.05 | 86.62 |
+| 2 | Lead 70 -> BPE 30 | 100.0 | 8,223.0 | 21,555.0 | 230.99 ± 8.25 | 257.74 ± 2.17 | 488.73 ± 8.53 | 1.74 | 52.74 | 35.92 | 98.63 |
+| 3 | Lead 84 -> BPE 36 | 120.0 | 9,867.6 | 25,866.0 | 29.99 ± 2.16 | 126.62 ± 1.10 | 156.61 ± 2.42 | 1.55 | 80.85 | 87.10 | 147.54 |
+| 4 | Lead 98 -> BPE 42 | 140.0 | 11,512.2 | 30,177.0 | 3.63 ± 0.24 | 64.83 ± 0.63 | 68.46 ± 0.67 | 0.98 | 94.70 | 152.80 | 143.52 |
+| 5 | Tungsten 56 -> BPE 24 | 80.0 | 11,036.0 | 595,808.0 | 19.95 ± 0.48 | 15.88 ± 0.37 | 35.83 ± 0.60 | 1.69 | 44.32 | 35.77 | 77.35 |
+| 6 | Tungsten 70 -> BPE 30 | 100.0 | 13,795.0 | 744,760.0 | 0.754 ± 0.033 | 1.541 ± 0.047 | 2.295 ± 0.058 | 2.51 | 67.14 | 38.58 | 95.03 |
+| 7 | Tungsten 84 -> BPE 36 | 120.0 | 16,554.0 | 893,712.0 | 0.0297 ± 0.0012 | 0.1458 ± 0.0068 | 0.1756 ± 0.0069 | 3.91 | 83.06 | 101.20 | 123.54 |
+| 8 | Tungsten 98 -> BPE 42 | 140.0 | 19,313.0 | 1,042,664.0 | 0.00104 ± 0.00006 | 0.01167 ± 0.00046 | 0.01271 ± 0.00046 | 3.62 | 91.79 | 162.31 | 622.35 |
+| 9 | SS316L 47 -> BPE 28 -> Lead 5 | 80.0 | 4,593.0 | 19,933.5 | 413.20 ± 7.63 | 13.82 ± 0.54 | 427.02 ± 7.65 | 1.79 | 3.24 | 181.20 | 471.48 |
+| 10 | SS316L 60 -> BPE 35 -> Lead 5 | 100.0 | 5,699.5 | 25,012.5 | 32.79 ± 1.26 | 5.75 ± 0.21 | 38.53 ± 1.28 | 3.32 | 14.91 | 217.00 | 577.67 |
+| 11 | SS316L 73 -> BPE 42 -> Lead 5 | 120.0 | 6,806.0 | 30,091.5 | 2.21 ± 0.14 | 2.58 ± 0.16 | 4.78 ± 0.21 | 4.46 | 53.86 | 387.39 | 644.17 |
+| 12 | SS316L 86 -> BPE 49 -> Lead 5 | 140.0 | 7,912.5 | 35,170.5 | 0.158 ± 0.016 | 0.986 ± 0.068 | 1.145 ± 0.070 | 6.11 | 86.16 | 575.40 | 763.74 |
+
+### U.S. NRC Dose Limit Compliance
+Log-linear interpolation between adjacent shield thicknesses gave the minimum shield thickness, areal mass, and material cost for three U.S. NRC limits. The occupational limit equals 25.0 µSv/hr (50 mSv/yr at 2,000 hr/yr). The public limit equals 0.50 µSv/hr (1 mSv/yr at 2,000 hr/yr). The continuous public limit equals 0.114 µSv/hr (1 mSv/yr at 8,760 hr/yr).
+
+| Shield Family | NRC Limit | Limit [µSv/hr] | Status | Bracket [cm] | Min Shield Thickness [cm] | Areal Mass [kg/m²] | Material Cost [USD/m²] |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Lead -> BPE | Occupational (2,000 hr/yr) | 25.0 | Not reached by 140 cm | — | — | — | — |
+| Lead -> BPE | Public (2,000 hr/yr) | 0.50 | Not reached by 140 cm | — | — | — | — |
+| Lead -> BPE | Public Continuous (8,760 hr/yr) | 0.114 | Not reached by 140 cm | — | — | — | — |
+| Tungsten -> BPE | Occupational (2,000 hr/yr) | 25.0 | Bracketed | 80.0–100.0 | 82.62 | 11,397.3 | 615,312.7 |
+| Tungsten -> BPE | Public (2,000 hr/yr) | 0.50 | Bracketed | 100.0–120.0 | 111.86 | 15,430.8 | 833,070.6 |
+| Tungsten -> BPE | Public Continuous (8,760 hr/yr) | 0.114 | Bracketed | 120.0–140.0 | 123.29 | 17,007.9 | 918,215.3 |
+| SS316L -> BPE -> Lead 5 | Occupational (2,000 hr/yr) | 25.0 | Bracketed | 100.0–120.0 | 104.15 | 5,929.0 | 26,065.7 |
+| SS316L -> BPE -> Lead 5 | Public (2,000 hr/yr) | 0.50 | Not reached by 140 cm | — | — | — | — |
+| SS316L -> BPE -> Lead 5 | Public Continuous (8,760 hr/yr) | 0.114 | Not reached by 140 cm | — | — | — | — |
+
+The `Lead -> BPE` shield family did not reach the 25.0 µSv/hr occupational limit by 140.0 cm. Run 4 (`Lead 98 -> BPE 42`, 140.0 cm) produced a total dose rate of 68.46 ± 0.67 µSv/hr at 11,512.2 kg/m² areal mass. In Run 4, the gamma dose rate of 64.83 ± 0.63 µSv/hr produced a gamma share of 94.70%.
+
+The `Tungsten -> BPE` shield family reached all three NRC limits within 140.0 cm. At the 25.0 µSv/hr occupational limit, `Tungsten -> BPE` required 82.62 cm shield thickness, 11,397.3 kg/m² areal mass, and $615,312.7/m² material cost. At the 0.50 µSv/hr public limit, `Tungsten -> BPE` required 111.86 cm shield thickness, 15,430.8 kg/m² areal mass, and $833,070.6/m² material cost. At the 0.114 µSv/hr continuous public limit, `Tungsten -> BPE` required 123.29 cm shield thickness, 17,007.9 kg/m² areal mass, and $918,215.3/m² material cost.
+
+At the 25.0 µSv/hr occupational limit, `SS316L -> BPE -> Lead 5` required 104.15 cm shield thickness, 5,929.0 kg/m² areal mass, and $26,065.7/m² material cost. Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` increased shield thickness by 21.53 cm (+26.06%). Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` reduced areal mass by 47.98% (a factor of 1.92). Relative to `Tungsten -> BPE` at 25.0 µSv/hr, `SS316L -> BPE -> Lead 5` reduced material cost by 95.76% (a factor of 23.6). At 140.0 cm, Run 12 (`SS316L 86 -> BPE 49 -> Lead 5`) produced a total dose rate of 1.145 ± 0.070 µSv/hr. The `SS316L -> BPE -> Lead 5` shield family did not reach the 0.50 µSv/hr public limit by 140.0 cm.
+
+![Experiment 07 Hybrid Shield NRC Scaling](figures/exp07_hybrid_nrc_scaling.png)
