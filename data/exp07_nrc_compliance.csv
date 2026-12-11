@@ -1,0 +1,10 @@
+family,limit_name,limit_uSv_hr,status,bracket_low_cm,bracket_high_cm,min_thickness_cm,min_areal_mass_kg_m2,min_areal_cost_usd_m2
+Lead -> BPE,"NRC Occupational (2,000 hr/yr)",25.0,not_reached_by_140cm,,,,,
+Lead -> BPE,"NRC Public (2,000 hr/yr)",0.5,not_reached_by_140cm,,,,,
+Lead -> BPE,"NRC Public Continuous (8,760 hr/yr)",0.114,not_reached_by_140cm,,,,,
+Tungsten -> BPE,"NRC Occupational (2,000 hr/yr)",25.0,bracketed,80.0,100.0,82.61892337162234,11397.280409500001,615312.6898790001
+Tungsten -> BPE,"NRC Public (2,000 hr/yr)",0.5,bracketed,100.0,120.0,111.8575963936647,15430.755331500002,833070.6298580001
+Tungsten -> BPE,"NRC Public Continuous (8,760 hr/yr)",0.114,bracketed,120.0,140.0,123.29009979588763,17007.869295000004,918215.3487600002
+SS316L -> BPE -> Lead 5,"NRC Occupational (2,000 hr/yr)",25.0,bracketed,100.0,120.0,104.14734458362054,5928.9518445,26065.718187000002
+SS316L -> BPE -> Lead 5,"NRC Public (2,000 hr/yr)",0.5,not_reached_by_140cm,,,,,
+SS316L -> BPE -> Lead 5,"NRC Public Continuous (8,760 hr/yr)",0.114,not_reached_by_140cm,,,,,
